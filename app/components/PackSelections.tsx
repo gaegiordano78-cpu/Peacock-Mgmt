@@ -48,6 +48,7 @@ export default function PackSelections({ client, onBack }: { client: any; onBack
   const [busy, setBusy] = useState("");
   const [modelle, setModelle] = useState<any[]>([]);
   const [copied, setCopied] = useState("");
+  const [opzioni, setOpzioni] = useState<any[]>([]);
   const match = useMemo(() => buildMatcher(modelle), [modelle]);
 
   useEffect(() => {
@@ -71,7 +72,10 @@ export default function PackSelections({ client, onBack }: { client: any; onBack
         if (onlyNew) query = query.eq("stato", "nuova");
         const result = await query.range(page * pageSize, (page + 1) * pageSize - 1);
         if (result.error) throw new Error("Selezioni non disponibili. Riprova.");
-        if (active) { setRows(result.data || []); setCount(result.count || 0); }
+        // Le opzioni si leggono a parte: se la tabella non c'è ancora, le selezioni si vedono lo stesso.
+        const ids = (result.data || []).map((r: any) => r.id);
+        const opz = ids.length ? await client.from("opzioni").select("selezione_id,modello_nome,modello_slug,data_da,data_a,stato").in("selezione_id", ids) : { data: [] };
+        if (active) { setRows(result.data || []); setCount(result.count || 0); setOpzioni(opz.data || []); }
       } catch (e: any) { if (active) { setRows([]); setError(e.message || "Selezioni non disponibili."); } }
       finally { if (active) setLoading(false); }
     })();
@@ -114,6 +118,14 @@ export default function PackSelections({ client, onBack }: { client: any; onBack
             {list.map((v, i) => <span key={v.modello_slug}>{i > 0 ? ", " : ""}<a href={`${SITE}/models/${v.modello_slug}`} target="_blank" rel="noreferrer" style={{ color: "#111" }}>{v.modello_nome || v.modello_slug}</a></span>)}
           </p>;
         })}
+        {(() => {
+          const o = opzioni.filter(x => x.selezione_id === r.id && x.stato !== "rilasciata");
+          if (!o.length) return null;
+          const d = (t: string) => t.split("-").reverse().join("/");
+          return <p style={{ fontSize: 15, lineHeight: 1.5, margin: "6px 0" }}>
+            <strong>Opzione chiesta ({o.length})</strong> {o.map(x => x.modello_nome || x.modello_slug).join(", ")} · {o[0].data_da === o[0].data_a ? d(o[0].data_da) : `${d(o[0].data_da)} → ${d(o[0].data_a)}`}
+          </p>;
+        })()}
         {r.nota && <p style={{ fontSize: 14, background: "#f6f6f6", borderRadius: 10, padding: 12, whiteSpace: "pre-wrap", margin: "12px 0 0" }}>{r.nota}</p>}
         {(() => {
           // Polas dei modelli scelti con "sì": un solo link ai digitals, nell'ordine della selezione.

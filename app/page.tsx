@@ -8,6 +8,7 @@ import { annualIncome, romeDate } from "./lib/annual-income.mjs";
 import { contractSchedule } from "./lib/contracts.mjs";
 import ReceiptArchive from "./components/ReceiptArchive";
 import PackSelections from "./components/PackSelections";
+import Opzioni from "./components/Opzioni";
 import { saveReceipt, downloadSavedReceipt } from "./lib/receipt-archive.mjs";
 import { useModelNavigation } from "./lib/use-model-navigation";
 import { createClient } from "@supabase/supabase-js";
@@ -1317,6 +1318,9 @@ function MainApp() {
   if ((userRuolo === "admin" && view === "archivio_ritenute") || (userRuolo === "model" && modelView === "archivio_ritenute")) {
     return <ReceiptArchive key={user.id} client={supabase} onBack={() => userRuolo === "model" ? setModelView("home") : setView("lista")} />;
   }
+  if (user && userRuolo === "admin" && view === "opzioni") {
+    return <Opzioni key={user.id} client={supabase} onBack={() => setView("lista")} />;
+  }
   if (user && userRuolo === "admin" && view === "selezioni_pack") {
     return <PackSelections key={user.id} client={supabase} onBack={() => setView("lista")} />;
   }
@@ -1697,6 +1701,7 @@ function MainApp() {
                             { icon: "+", label: "Crea job multipli", click: () => { setBulkCommon({ titolo: "", cliente: "", luogo: "", contatto_referente: "", note: "", fatturato_totale: 0 }); setBulkRows([]); setView("nuovo_job_bulk"); } },
                             { icon: "📋", label: "Casting", click: () => setView("castings") },
                             { icon: "✅", label: "Selezioni pack", click: () => setView("selezioni_pack") },
+                            { icon: "📌", label: "Opzioni", click: () => setView("opzioni") },
                             { icon: "🧾", label: "Archivio ritenute", click: () => setView("archivio_ritenute") },
                             { icon: "📊", label: "Report", click: () => setView("report") },
                             { icon: "📅", label: "Prossimi shooting", click: () => setView("agenda") },
