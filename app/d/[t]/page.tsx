@@ -20,10 +20,6 @@ const POLAS = [
   ["pola_tatuaggio_3", "Tattoo"],
 ];
 const VIDEO_LABELS = { video_1: "Introduction", video_2: "Walk", video_3: "Free" };
-const MISURE = [
-  ["altezza", "Height"], ["petto", "Chest"], ["vita", "Waist"], ["fianchi", "Hips"],
-  ["taglia", "Size"], ["scarpe", "Shoes"], ["occhi", "Eyes"], ["capelli", "Hair"],
-];
 
 const css = `
   .dg { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111; background: #FFF; min-height: 100vh; -webkit-font-smoothing: antialiased; }
@@ -36,8 +32,6 @@ const css = `
   .dg-index a:hover { border-color: #111; }
   .dg-model { padding: 44px 0 40px; border-bottom: 1px solid #E6E6E6; scroll-margin-top: 10px; }
   .dg-name { font-size: clamp(30px, 5vw, 54px); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 0 0 24px; text-transform: uppercase; }
-  .dg-mis { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #111; margin-bottom: 26px; }
-  .dg-mis span b { font-weight: 400; color: #8A8A8A; margin-right: 6px; }
   .dg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 980px; }
   .dg-cell { background: #F2F2F2; aspect-ratio: 3/4; overflow: hidden; cursor: zoom-in; position: relative; }
   .dg-cell img, .dg-cell video { width: 100%; height: 100%; object-fit: contain; display: block; }
