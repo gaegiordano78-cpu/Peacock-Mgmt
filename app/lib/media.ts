@@ -104,16 +104,6 @@ export const VIDEO_SLOTS = [
   { slot: "video_2", label: "Camminata" },
   { slot: "video_3", label: "Libero" },
 ];
-export const MISURE = [
-  { key: "altezza", label: "Altezza", ph: "cm" },
-  { key: "petto", label: "Petto", ph: "cm" },
-  { key: "vita", label: "Vita", ph: "cm" },
-  { key: "fianchi", label: "Fianchi", ph: "cm" },
-  { key: "taglia", label: "Taglia", ph: "IT" },
-  { key: "scarpe", label: "Scarpe", ph: "EU" },
-  { key: "occhi", label: "Occhi", ph: "" },
-  { key: "capelli", label: "Capelli", ph: "" },
-];
 
 const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> =>
   Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
