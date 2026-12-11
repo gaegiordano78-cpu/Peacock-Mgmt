@@ -30,28 +30,40 @@ export default function RootLayout({
         <style>{`
           html, body { margin: 0; padding: 0; background: #FFFFFF; }
           #splash-loader {
-            position: fixed; inset: 0; background: #FFFFFF;
-            display: flex; align-items: center; justify-content: center;
+            position: fixed; inset: 0; background: #0B0B0B;
             z-index: 9999;
             transition: opacity 0.5s ease;
+          }
+          #splash-loader .pk-light {
+            position: absolute; inset: 0; background: #FFFFFF;
+            display: flex; align-items: center; justify-content: center;
+            clip-path: circle(150vmax at 50% 50%);
+            animation: pkScout 2.2s cubic-bezier(0.6, 0, 0.3, 1) forwards;
           }
           #splash-loader img {
             width: 65%;
             object-fit: contain;
             margin-left: 8px;
-            animation: fadeInLogo 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
           }
           #splash-loader.hidden { opacity: 0; pointer-events: none; }
-          @keyframes fadeInLogo {
-            0% { opacity: 0; transform: scale(0.75); }
-            60% { opacity: 1; }
-            100% { opacity: 1; transform: scale(1); }
+          @keyframes pkScout {
+            0% { clip-path: circle(0vmin at 28% 46%); }
+            8% { clip-path: circle(11vmin at 28% 46%); }
+            26% { clip-path: circle(11vmin at 72% 44%); }
+            44% { clip-path: circle(11vmin at 58% 55%); }
+            60% { clip-path: circle(11vmin at 36% 52%); }
+            92%, 100% { clip-path: circle(150vmax at 50% 50%); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            #splash-loader .pk-light { animation: none; }
           }
         `}</style>
       </head>
       <body style={{ margin: 0, padding: 0, background: "#FFFFFF" }}>
         <div id="splash-loader">
-          <img src="/logo-peacock.png" alt="Peacock" />
+          <div className="pk-light">
+            <img src="/logo-peacock.png" alt="Peacock" />
+          </div>
         </div>
         <script dangerouslySetInnerHTML={{ __html: `
           window.__peacockAuthReturn = /(?:^|[?&#])(?:access_token|refresh_token|token_hash|code|error|error_code|error_description|type)=/.test(window.location.search + window.location.hash) || window.location.pathname.startsWith("/auth/");
