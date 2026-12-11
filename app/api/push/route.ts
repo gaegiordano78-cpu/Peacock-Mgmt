@@ -18,10 +18,13 @@ export async function POST(req: Request) {
     const auth = req.headers.get("authorization") || "";
     // Client con il login di chi chiama: la RPC risponde solo agli admin
     const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { global: { headers: { Authorization: auth } } });
-    const { data: subs, error } = await sb.rpc("get_push_subs_models");
+    const { title, body, url, job_id } = await req.json();
+    // Con job_id la notifica va solo al model di quel job; senza, a tutti i model iscritti
+    const { data: subs, error } = job_id != null
+      ? await sb.rpc("get_push_subs_job", { p_job_id: Number(job_id) })
+      : await sb.rpc("get_push_subs_models");
     if (error) return Response.json({ error: error.message }, { status: 403 });
 
-    const { title, body, url } = await req.json();
     const payload = JSON.stringify({ title: String(title || "Peacock").slice(0, 80), body: String(body || "").slice(0, 200), url: url || "/" });
     const results = await Promise.allSettled(
       (subs || []).map(s => webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 86400 }))

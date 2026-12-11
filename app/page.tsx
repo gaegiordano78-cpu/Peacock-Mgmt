@@ -12,7 +12,7 @@ import Opzioni from "./components/Opzioni";
 import { saveReceipt, downloadSavedReceipt } from "./lib/receipt-archive.mjs";
 import { useModelNavigation } from "./lib/use-model-navigation";
 import { createClient } from "@supabase/supabase-js";
-import { pushSupported, isIOS, isStandalone, pushStatus, enablePush, sendPushToModels } from "./lib/push";
+import { pushSupported, isIOS, isStandalone, pushStatus, enablePush, sendPushToModels, sendPushToJobModel } from "./lib/push";
 import { compressImage, compressVideo, makeAudioContext, isVideoFile, MAX_VIDEO_MB, makeZip, downloadBlob, POLA_SLOTS, VIDEO_SLOTS } from "./lib/media";
 const SUPABASE_URL = "https://xtpafxourildjnofeulr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_u9bT7JY0grFwVFrRnLxkhw_fVI84jIC";
@@ -1197,6 +1197,20 @@ function MainApp() {
     setJobs(prev => prev.map(j => j.id === id ? { ...j, stato_pagamento: "pagato", data_pagamento_cliente: oggi } : j));
     setSelectedJob(prev => prev?.id === id ? { ...prev, stato_pagamento: "pagato", data_pagamento_cliente: oggi } : prev);
     showToast("Pagamento registrato ✓ " + oggi);
+    // Avvisa il model del job: la notifica non riporta importi
+    const job = jobs.find(j => j.id === id);
+    const cash = job?.metodo_pagamento === "cash";
+    try {
+      const r = await sendPushToJobModel(supabase, id, {
+        title: cash ? "Pagamento effettuato" : "Bonifico effettuato",
+        body: `Il compenso per ${job?.titolo || "il tuo job"} è stato pagato.`,
+        url: "/",
+      });
+      if (r?.error) showToast("Pagato, ma notifica non inviata: " + r.error, true);
+      else showToast(r?.sent > 0 ? "Pagamento registrato ✓ · model avvisato" : "Pagamento registrato ✓ · model senza notifiche attive");
+    } catch {
+      showToast("Pagato, ma notifica non inviata", true);
+    }
   };
   const aggiungiCal = (job, tipo) => {
     apriCalendar(job, tipo);

@@ -46,3 +46,14 @@ export async function sendPushToModels(supabase, payload: { title: string; body:
   });
   return res.json();
 }
+
+// Admin: invia la notifica solo al model del job indicato
+export async function sendPushToJobModel(supabase, jobId, payload: { title: string; body: string; url?: string }) {
+  const token = (await supabase.auth.getSession()).data.session?.access_token;
+  const res = await fetch("/api/push", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ ...payload, job_id: jobId }),
+  });
+  return res.json();
+}
