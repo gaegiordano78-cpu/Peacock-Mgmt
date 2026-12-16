@@ -9,6 +9,7 @@ import { contractSchedule } from "./lib/contracts.mjs";
 import ReceiptArchive from "./components/ReceiptArchive";
 import PackSelections from "./components/PackSelections";
 import Opzioni from "./components/Opzioni";
+import ReviewPrompt from "./components/ReviewPrompt";
 import { saveReceipt, downloadSavedReceipt } from "./lib/receipt-archive.mjs";
 import { useModelNavigation } from "./lib/use-model-navigation";
 import { createClient } from "@supabase/supabase-js";
@@ -1552,6 +1553,7 @@ function MainApp() {
     }
     return (
       <div style={{ fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif", background: "#F5F5F5", minHeight: "100vh", maxWidth: 430, margin: "0 auto", display: "flex", flexDirection: "column" }}>
+        <ReviewPrompt userId={user.id} />
         <div style={{ background: "#FFFFFF", borderBottom: "0.5px solid #EBEBEB", padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <img src="/p-logo.png" alt="P" style={{ height: 48, objectFit: "contain" }} />
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
