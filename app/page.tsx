@@ -1205,7 +1205,7 @@ function MainApp() {
       const r = await sendPushToJobModel(supabase, id, {
         title: cash ? "Pagamento effettuato" : "Bonifico effettuato",
         body: `Il compenso per ${job?.titolo || "il tuo job"} è stato pagato.`,
-        url: "/",
+        url: "/?recensione=1",
       });
       if (r?.error) showToast("Pagato, ma notifica non inviata: " + r.error, true);
       else showToast(r?.sent > 0 ? "Pagamento registrato ✓ · model avvisato" : "Pagamento registrato ✓ · model senza notifiche attive");

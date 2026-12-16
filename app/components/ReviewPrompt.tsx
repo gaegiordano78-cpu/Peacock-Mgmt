@@ -18,9 +18,12 @@ export default function ReviewPrompt({ userId }: { userId: string }) {
   useEffect(() => {
     let state: string | null = null;
     try { state = localStorage.getItem(key); } catch { return; }
+    // Arrivo dalla notifica "bonifico effettuato": salta l'attesa dei 14 giorni, mai il "done".
+    const fromPayment = new URLSearchParams(window.location.search).has("recensione");
+    if (fromPayment) window.history.replaceState(null, "", window.location.pathname);
     if (state === "done") return;
-    if (state && Number(state) > Date.now()) return;
-    const t = window.setTimeout(() => setOpen(true), DELAY_MS);
+    if (!fromPayment && state && Number(state) > Date.now()) return;
+    const t = window.setTimeout(() => setOpen(true), fromPayment ? 1500 : DELAY_MS);
     return () => window.clearTimeout(t);
   }, [key]);
 
