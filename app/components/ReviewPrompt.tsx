@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Invito alla recensione Google per i modelli.
 // Compare qualche secondo dopo l'apertura della home, mai durante l'intro.
-// "Scrivi la recensione" → non ricompare più. "Più tardi" → ricompare dopo 14 giorni.
+// "Vado, scrivo" → non ricompare più. "Dopo, giuro" → ricompare dopo 14 giorni.
 // Regole Google: nessun incentivo e nessuna richiesta di sole recensioni positive.
 
 const REVIEW_URL = "https://g.page/r/CYH787UuK_MuEBM/review";
@@ -36,17 +36,17 @@ export default function ReviewPrompt({ userId }: { userId: string }) {
       <div onClick={e => e.stopPropagation()}
         style={{ width: "100%", maxWidth: 430, background: "#FFFFFF", borderRadius: "22px 22px 0 0", padding: "28px 22px calc(22px + env(safe-area-inset-bottom))", fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif" }}>
         <div aria-hidden="true" style={{ fontSize: 26, letterSpacing: 4, color: "#000", marginBottom: 14 }}>★★★★★</div>
-        <div id="review-title" style={{ fontSize: 22, fontWeight: 700, color: "#000", marginBottom: 8 }}>Ci lasci due righe su Google?</div>
+        <div id="review-title" style={{ fontSize: 22, fontWeight: 700, color: "#000", marginBottom: 8 }}>Ciao baby, due secondi?</div>
         <div style={{ fontSize: 16, color: "#555", lineHeight: 1.45, marginBottom: 22 }}>
-          I brand ci trovano anche così. Racconta com'è lavorare con Peacock, anche in una frase: ci vuole un minuto.
+          Prima di chiamarci, i brand leggono le recensioni su Google. Scrivi com'è stare in Peacock: basta una riga, al resto pensa il casting.
         </div>
         <button onClick={go}
           style={{ width: "100%", padding: "14px", borderRadius: 100, border: "none", background: "#000", color: "#FFF", fontSize: 17, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", marginBottom: 10 }}>
-          Scrivi la recensione
+          Vado, scrivo
         </button>
         <button onClick={later}
           style={{ width: "100%", padding: "12px", borderRadius: 100, border: "none", background: "transparent", color: "#767676", fontSize: 16, cursor: "pointer", fontFamily: "inherit" }}>
-          Più tardi
+          Dopo, giuro
         </button>
       </div>
     </div>
