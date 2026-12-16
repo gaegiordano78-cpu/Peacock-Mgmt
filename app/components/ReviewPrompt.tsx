@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 const REVIEW_URL = "https://g.page/r/CYH787UuK_MuEBM/review";
 const SNOOZE_DAYS = 14;
 const DELAY_MS = 4000;
+const CASTING_GAP_DAYS = 3; // dopo una candidatura riappare al massimo ogni 3 giorni
 
 export default function ReviewPrompt({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false);
@@ -22,11 +23,28 @@ export default function ReviewPrompt({ userId }: { userId: string }) {
     const fromPayment = new URLSearchParams(window.location.search).has("recensione");
     if (fromPayment) window.history.replaceState(null, "", window.location.pathname);
     if (state === "done") return;
-    if (!fromPayment && state && Number(state) > Date.now()) return;
-    const t = window.setTimeout(() => setOpen(true), fromPayment ? 1500 : DELAY_MS);
-    return () => window.clearTimeout(t);
+    if (fromPayment || !(state && Number(state) > Date.now())) {
+      const t = window.setTimeout(show, fromPayment ? 1500 : DELAY_MS);
+      return () => window.clearTimeout(t);
+    }
   }, [key]);
 
+  // Dopo una candidatura: salta l'attesa dei 14 giorni, ma non più di una volta ogni 3 giorni.
+  useEffect(() => {
+    const onCasting = () => {
+      let state: string | null = null, last = 0;
+      try { state = localStorage.getItem(key); last = Number(localStorage.getItem(key + ":shown")) || 0; } catch { return; }
+      if (state === "done" || Date.now() - last < CASTING_GAP_DAYS * 864e5) return;
+      window.setTimeout(show, 1200);
+    };
+    window.addEventListener("peacock:recensione", onCasting);
+    return () => window.removeEventListener("peacock:recensione", onCasting);
+  }, [key]);
+
+  function show() {
+    try { localStorage.setItem(key + ":shown", String(Date.now())); } catch { /* niente */ }
+    setOpen(true);
+  }
   const save = (v: string) => { try { localStorage.setItem(key, v); } catch { /* niente */ } };
   const later = () => { save(String(Date.now() + SNOOZE_DAYS * 864e5)); setOpen(false); };
   const go = () => { save("done"); setOpen(false); window.open(REVIEW_URL, "_blank", "noopener"); };

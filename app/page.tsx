@@ -906,6 +906,7 @@ function MainApp() {
       if (!error) {
         rememberApplication(data);
         showToast("Candidatura inviata ✓");
+        window.dispatchEvent(new Event("peacock:recensione"));
         return;
       }
 
